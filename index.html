@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Estudio Bíblico Interactivo - Creación</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom scrollbar for subtle design */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(245, 242, 237, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5a880;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-[#fcfbfa] text-[#2c2a29] transition-colors duration-300 min-h-screen flex flex-col antialiased selection:bg-[#c5a880]/30 dark:bg-[#121110] dark:text-[#f4f2f0]">
+
+    <!-- TOP APP BAR & PROGRESS -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-[#fcfbfa]/80 dark:bg-[#121110]/80 border-b border-[#e6e2dd] dark:border-[#2a2826] transition-colors duration-300">
+        <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-xs tracking-[0.2em] font-semibold text-[#8c765c] dark:text-[#c5a880] uppercase">Génesis 1–2</span>
+            </div>
+            <!-- Theme Toggle & Reset Actions -->
+            <div class="flex items-center space-x-4">
+                <button id="reset-btn" class="text-xs text-[#8c765c] dark:text-[#a39e99] hover:underline" title="Reiniciar progreso">
+                    Limpiar
+                </button>
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-[#f3f0ea] dark:hover:bg-[#201e1c] text-[#54504c] dark:text-[#d4ce stroke-2]" aria-label="Cambiar tema">
+                    <!-- Moon Icon -->
+                    <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <!-- Sun Icon -->
+                    <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M16.243 17.657l.707.707M6.343 6.343l.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"></path></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Progress Bar Indicator -->
+        <div class="w-full bg-[#e6e2dd] dark:bg-[#2a2826] h-[3px]">
+            <div id="progress-bar" class="bg-[#c5a880] h-[3px] w-0 transition-all duration-500 ease-out"></div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-md w-full mx-auto px-4 pb-24">
+        
+        <!-- PANTALLA INICIAL (HERO SECTION) -->
+        <section id="hero-section" class="py-12 text-center flex flex-col justify-center items-center min-h-[75vh] animate-fade-in">
+            <span class="text-xs font-semibold tracking-[0.3em] text-[#8c765c] dark:text-[#c5a880] uppercase mb-3 block">Serie Orígenes</span>
+            <h1 class="text-4xl font-serif font-bold text-[#1a1918] dark:text-[#fcfbfa] tracking-tight leading-tight mb-4">
+                Creación:<br><span class="text-[#8c765c] dark:text-[#c5a880] font-normal italic">El diseño original de Dios</span>
+            </h1>
+            
+            <!-- User Info Form Inputs (Minimalist) -->
+            <div class="w-full max-w-xs my-6 space-y-3 bg-[#f5f2ed] dark:bg-[#1a1918] p-4 rounded-xl border border-[#e6e2dd] dark:border-[#2a2826]">
+                <input type="text" id="user-name" placeholder="Tu nombre" class="w-full bg-transparent border-b border-[#c5a880]/50 py-2 text-sm text-center focus:outline-none focus:border-[#c5a880] placeholder-[#a39e99]">
+                <input type="date" id="study-date" class="w-full bg-transparent border-b border-[#c5a880]/50 py-2 text-sm text-center text-[#54504c] dark:text-[#d4cece] focus:outline-none focus:border-[#c5a880]">
+            </div>
+
+            <!-- Main Verse Card -->
+            <div class="bg-white dark:bg-[#161514] border border-[#e6e2dd] dark:border-[#2a2826] rounded-2xl p-6 shadow-sm my-6 text-center max-w-sm relative overflow-hidden">
+                <div class="absolute -top-6 -left-6 w-16 h-16 bg-[#f5f2ed] dark:bg-[#1c1a19] rounded-full opacity-50"></div>
+                <p class="text-xs tracking-widest text-[#a39e99] uppercase mb-2">— Versículo Principal —</p>
+                <p class="font-serif italic text-lg text-[#3e3a36] dark:text-[#e4e0db] leading-relaxed">
+                    “Y creó Dios al hombre a su imagen, a imagen de Dios lo creó; varón y hembra los creó.”
+                </p>
+                <span class="block mt-3 text-xs font-medium text-[#8c765c] dark:text-[#c5a880]">Génesis 1:27</span>
+            </div>
+
+            <!-- Main Idea -->
+            <p class="text-sm text-[#6e6861] dark:text-[#b2aba2] max-w-xs leading-relaxed mb-8">
+                Dios creó el mundo perfecto, creó al ser humano a Su imagen y diseñó una relación cercana con Él.
+            </p>
+
+            <button id="start-btn" class="bg-[#2c2a29] text-white dark:bg-[#c5a880] dark:text-[#121110] font-medium text-sm tracking-widest uppercase px-10 py-4 rounded-full shadow-lg hover:opacity-90 transition-all active:scale-[0.98]">
+                Comenzar Enseñanza
+            </button>
+        </section>
+
+        <!-- CONTENIDO PRINCIPAL (STUDY SECTIONS) - HIDDEN BY DEFAULT -->
+        <section id="study-content" class="hidden space-y-12 pt-6">
+
+            <!-- SECTION 1 -->
+            <div class="study-card bg-white dark:bg-[#161514] border border-[#e6e2dd] dark:border-[#2a2826] rounded-2xl p-6 shadow-sm transition-all duration-300" data-section="1">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-[#8c765c] dark:text-[#c5a880]">Parte 1 de 5</span>
+                    <span class="status-indicator text-xs text-[#a39e99] italic">Pendiente</span>
+                </div>
+                <h2 class="text-xl font-serif font-bold mb-3 text-[#1a1918] dark:text-[#fcfbfa]">1. Dios es el Creador de todo</h2>
+                
+                <!-- Scripture Box -->
+                <div class="bg-[#fbfaf8] dark:bg-[#1c1a19] border-l-2 border-[#c5a880] p-4 rounded-r-xl mb-4">
+                    <span class="text-[10px] font-bold tracking-wider text-[#8c765c] dark:text-[#c5a880] block uppercase mb-1">Génesis 1:1</span>
+                    <p class="font-serif italic text-base text-[#3e3a36] dark:text-[#e4e0db]">“En el principio creó Dios los cielos y la tierra.”</p>
+                </div>
+
+                <!-- Teaching -->
+                <p class="text-sm leading-relaxed text-[#54504c] dark:text-[#d4cece] mb-6">
+                    La Biblia comienza mostrando que Dios existía antes de todas las cosas. Él tiene autoridad, poder y dominio sobre toda la creación. Todo lo que existe fue creado por Él y para Él.
+                </p>
+
+                <!-- Reflection Questions -->
+                <div class="border-t border-[#f3f0ea] dark:border-[#242220] pt-4 space-y-4">
+                    <h3 class="text-xs font-bold tracking-wider uppercase text-[#8c765c] dark:text-[#c5a880]">Para Reflexionar</h3>
+                    
+                    <div class="space-y-2">
+                        <label class="block text-xs font-medium text-[#6e6861] dark:text-[#b2aba2]">¿Qué significa para mí que Dios sea el dueño de todo?</label>
+                        <textarea id="q1_1" rows="3" class="storage-input w-full bg-[#fbfaf8] dark:bg-[#1c1a19] border border-[#e6e2dd] dark:border-[#2a2826] rounded-xl p-3 text-sm focus:outline-none focus:border-[#c5a880] transition-colors resize-none" placeholder="Escribe tu reflexión aquí..."></textarea>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-medium text-[#6e6861] dark:text-[#b2aba2]">¿Hay áreas de mi vida donde estoy actuando como si yo tuviera el control absoluto?</label>
+                        <textarea id="q1_2" rows="3" class="storage-input w-full bg-[#fbfaf8] dark:bg-[#1c1a19] border border-[#e6e2dd] dark:border-[#2a2826] rounded-xl p-3 text-sm focus:outline-none focus:border-[#c5a880] transition-colors resize-none" placeholder="Escribe tu reflexión aquí..."></textarea>
+                    </div>
+
+                    <!-- Heart Spoke Box -->
+                    <div class="bg-[#f5f2ed] dark:bg-[#1c1a19] p-4 rounded-xl border border-[#e6e2dd] dark:border-[#2a2826] mt-4">
+                        <label class="block text-xs font-bold text-[#8c765c] dark:text-[#c5a880] uppercase mb-2">💡 Lo que Dios habló a mi corazón:</label>
+                        <textarea id="notes_1" rows="2" class="storage-input w-full bg-white dark:bg-[#121110] border border-[#e6e2dd] dark:border-[#2a2826] rounded-lg p-2 text-sm focus:outline-none focus:border-[#c5a880] resize-none" placeholder="Notas personales..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div class="study-card bg-white dark:bg-[#161514] border border-[#e6e2dd] dark:border-[#2a2826] rounded-2xl p-6 shadow-sm transition-all duration-300 opacity-60" data-section="2">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-[#8c765c] dark:text-[#c5a880]">Parte 2 de 5</span>
+                    <span class="status-indicator text-xs text-[#a39e99] italic">Pendiente</span>
+                </div>
+                <h2 class="text-xl font-serif font-bold mb-3 text-[#1a1918] dark:text-[#fcfbfa]">2. Un mundo bueno y con propósito</h2>
+                
+                <div class="bg-[#fbfaf8] dark:bg-[#1c1a19] border-l-2 border-[#c5a880] p-4 rounded-r-xl mb-4">
+                    <span class="text-[10px] font-bold tracking-wider text-[#8c765c] dark:text-[#c5a880] block uppercase mb-1">Génesis 1:31</span>
+                    <p class="font-serif italic text-base text-[#3e3a36] dark:text-[#e4e0db]">“Y vio Dios todo lo que había hecho, y he aquí que era bueno en gran manera.”</p>
+                </div>
+
+                <p class="text-sm leading-relaxed text-[#54504c] dark:text-[#d4cece] mb-6">
+                    Dios creó el mundo con orden, belleza y propósito. El pecado vino después y dañó esa perfección, pero el diseño original de Dios era bueno.
+                </p>
+
+                <div class="border-t border-[#f3f0ea] dark:border-[#242220] pt-4 space-y-4">
+                    <h3 class="text-xs font-bold tracking-wider uppercase text-[#8c765c] dark:text-[#c5a880]">Para Reflexionar</h3>
+                    
+                    <div class="space-y-2">
+                        <label class="block text-xs font-medium text-[#6e6861] dark:text-[#b2aba2]">¿Qué cosas del mundo actual muestran las consecuencias del pecado?</label>
+                        <textarea id="q2_1" rows="3" class="storage-input w-full bg-[#fbfaf8] dark:bg-[#1c1a19] border border-[#e6e2dd] dark:border-[#2a2826] rounded-xl p-3 text-sm focus:outline-none focus:border-[#c5a880] transition-colors resize-none" placeholder="Escribe tu reflexión aquí..."></textarea>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-medium text-[#6e6861] dark:text-[#b2aba2]">¿Cómo puedo reflejar el orden y el carácter de Dios en mi vida diaria?</label>
+                        <textarea id="q2_2" rows="3" class="storage-input w-full bg-[#fbfaf8] dark:bg-[#1c1a19] border border-[#e6e2dd] dark:border-[#2a2826] rounded-xl p-3 text-sm focus:outline-none focus:border-[#c5a880] transition-colors resize-none" placeholder="Escribe tu reflexión aquí..."></textarea>
+                    </div>
+
+                    <!-- Prayer Box -->
+                    <div class="bg-amber-50/40 dark:bg-[#1c1815] p-4 rounded-xl border border-amber-200/50 dark:border-amber-900/30 mt-4">
+                        <label class="block text-xs font-bold text-[#8c765c] dark:text-[#c5a880] uppercase mb-2">🙏 Escribe una oración corta:</label>
+                        <textarea id="prayer_2" rows="2" class="storage-input w-full bg-white dark:bg-[#121110] border border-[#e6e2dd] dark:border-[#2a2826] rounded-lg p-2 text-sm focus:outline-none focus:border-[#c5a880] resize-none" placeholder="Señor, reconozco tu diseño..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3 -->
+            <div class="study-card bg-white dark:bg-[#161514] border border-[#e6e2dd] dark:border-[#2a2826] rounded-2xl p-6 shadow-sm transition-all duration-300 opacity-60" data-section="3">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-[#8c765c] dark:text-[#c5a880]">Parte 3 de 5</span>
+                    <span class="status-indicator text-xs text-[#a39e99] italic">Pendiente</span>
+                </div>
+                <h2 class="text-xl font-serif font-bold mb-3 text-[#1a1918] dark:text-[#fcfbfa]">3. Fuimos creados a imagen de Dios</h2>
+                
+                <div class="bg-[#fbfaf8] dark:bg-[#1c1a19] border-l-2 border-[#c5a880] p-4 rounded-r-xl mb-4">
+                    <span class="text-[10px] font-bold tracking-wider text-[#8c765c] dark:text-[#c5a880] block uppercase mb-1">Génesis 1:26–27</span>
+                    <p class="font-serif italic text-base text-[#3e3a36] dark:text-[#e4e0db]">“Hagamos al hombre a nuestra imagen, conforme a nuestra semejanza...”</p>
+                </div>
+
+                <p class="text-sm leading-relaxed text-[#54504c] dark:text-[#d4cece] mb-6">
+                    Cada ser humano tiene valor porque fue creado a imagen de Dios. Fuimos diseñados para reflejar Su carácter y representar Su gloria en la tierra.
+                </p>
+
+                <div class="border-t border-[#f3f0ea] dark:border-[#242220] pt-4 space-y-4">
+                    <h3 class="text-xs font-bold tracking-wider uppercase text-[#8c765c] dark:text-[#c5a880]">Para Reflexionar</h3>
+                    
+                    <div class="space-y-2">
+                        <label class="block text-xs font-medium text-[#6e6861] dark:text-[#b2aba2]">¿Cómo estoy reflejando a Dios con mis palabras y acciones?</label>
+                        <textarea id="q3_1" rows="3" class="storage-input w-full bg-[#fbfaf8] dark:bg-[#1c1a19] border border-[#e6e2dd] dark:border-[#2a2826] rounded-xl p-3 text-sm focus:outline-none focus:border-[#c5a880] transition-colors resize-none" placeholder="Escribe tu reflexión aquí..."></textarea>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-medium text-[#6e6861] dark:text-[#b2aba2]">¿Cómo debería tratar a otras personas entendiendo que también fueron creadas a imagen de Dios?</label>
+                        <textarea id="q3_2" rows="3" class="storage-input w-full bg-[#fbfaf8] dark:bg-[#1c1a19] border border-[#e6e2dd] dark:border-[#2a2826] rounded-xl p-3 text-sm focus:outline-none focus:border-[#c5a880] transition-colors resize-none" placeholder="Escribe tu reflexión aquí..."></textarea>
+                    </div>
+
+                    <!-- Action Step Box -->
+                    <div class="bg-stone-100 dark:bg-[#1c1a19] p-4 rounded-xl border border-stone-200 dark:border-stone-800 mt-4">
+                        <label class="block text-xs font-bold text-[#8c765c] dark:text-[#c5a880] uppercase mb-2">🎯 Decisión práctica para esta semana:</label>
+                        <textarea id="action_3" rows="2" class="storage-input w-full bg-white dark:bg-[#121110] border border-[#e6e2dd] dark:border-[#2a2826] rounded-lg p-2 text-sm focus:outline-none focus:border-[#c5a880] resize-none" placeholder="Esta semana voy a..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4 -->
+            <div class="study-card bg-white dark:bg-[#161514] border border-[#e6e2dd] dark:border-[#2a2826] rounded-2xl p-6 shadow-sm transition-all duration-300 opacity-60" data-section="4">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-[#8c765c] dark:text-[#c5a880]">Parte 4 de 5</span>
+                    <span class="status-indicator text-xs text-[#a39e99] italic">Pendiente</span>
+                </div>
+                <h2 class="text-xl font-serif font-bold mb-3 text-[#1a1918] dark:text-[#fcfbfa]">4. Dios quiere relación con nosotros</h2>
+                
+                <div class="bg-[#fbfaf8] dark:bg-[#1c1a19] border-l-2 border-[#c5a880] p-4 rounded-r-xl mb-4">
+                    <span class="text-[10px] font-bold tracking-wider text-[#8c765c] dark:text-[#c5a880] block uppercase mb-1">Génesis 2:7–9</span>
+                    <p class="font-serif italic text-sm text-[#3e3a36] dark:text-[#e4e0db]">El soplo de vida del Creador establece un lazo personal e íntimo con Su creación desde el inicio.</p>
+                </div>
+
+                <p class="text-sm leading-relaxed text-[#54504c] dark:text-[#d4cece] mb-6">
+                    Dios no creó al hombre solamente para obedecer reglas, sino para vivir en comunión con Él. Desde el principio vemos a un Dios cercano, personal y presente.
+                </p>
+
+                <div class="border-t border-[#f3f0ea] dark:border-[#242220] pt-4 space-y-4">
+                    <h3 class="text-xs font-bold tracking-wider uppercase text-[#8c765c] dark:text-[#c5a880]">Para Reflexionar</h3>
+                    
+                    <div class="space-y-2">
+                        <label class="block text-xs font-medium text-[#6e6861] dark:text-[#b2aba2]">¿Cómo está actualmente mi relación con Dios?</label>
+                        <textarea id="q4_1" rows="3" class="storage-input w-full bg-[#fbfaf8] dark:bg-[#1c1a19] border border-[#e6e2dd] dark:border-[#2a2826] rounded-xl p-3 text-sm focus:outline-none focus:border-[#c5a880] transition-colors resize-none" placeholder="Escribe tu reflexión aquí..."></textarea>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-medium text-[#6e6861] dark:text-[#b2aba2]">¿Qué cosas están afectando mi comunión con Él?</label>
+                        <textarea id="q4_2" rows="3" class="storage-input w-full bg-[#fbfaf8] dark:bg-[#1c1a19] border border-[#e6e2dd] dark:border-[#2a2826] rounded-xl p-3 text-sm focus:outline-none focus:border-[#c5a880] transition-colors resize-none" placeholder="Escribe tu reflexión aquí..."></textarea>
+                    </div>
+
+                    <!-- Devotional Checklist -->
+                    <div class="bg-stone-50 dark:bg-[#191817] p-4 rounded-xl border border-[#e6e2dd] dark:border-[#2a2826] mt-4">
+                        <span class="block text-xs font-bold text-[#8c765c] dark:text-[#c5a880] uppercase mb-3">📅 Mi tiempo devocional esta semana:</span>
+                        <div class="space-y-2 text-sm">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" id="dev_1" class="storage-check rounded border-[#c5a880] text-[#8c765c] focus:ring-[#c5a880] w-4 h-4">
+                                <span class="text-[#54504c] dark:text-[#d4cece]">Orar diariamente</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" id="dev_2" class="storage-check rounded border-[#c5a880] text-[#8c765c] focus:ring-[#c5a880] w-4 h-4">
+                                <span class="text-[#54504c] dark:text-[#d4cece]">Leer la Biblia</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" id="dev_3" class="storage-check rounded border-[#c5a880] text-[#8c765c] focus:ring-[#c5a880] w-4 h-4">
+                                <span class="text-[#54504c] dark:text-[#d4cece]">Apartar tiempo sin distracciones</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" id="dev_4" class="storage-check rounded border-[#c5a880] text-[#8c765c] focus:ring-[#c5a880] w-4 h-4">
+                                <span class="text-[#54504c] dark:text-[#d4cece]">Adorar</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" id="dev_5" class="storage-check rounded border-[#c5a880] text-[#8c765c] focus:ring-[#c5a880] w-4 h-4">
+                                <span class="text-[#54504c] dark:text-[#d4cece]">Compartir con otros creyentes</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 5 -->
+            <div class="study-card bg-white dark:bg-[#161514] border border-[#e6e2dd] dark:border-[#2a2826] rounded-2xl p-6 shadow-sm transition-all duration-300 opacity-60" data-section="5">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-[#8c765c] dark:text-[#c5a880]">Parte 5 de 5</span>
+                    <span class="status-indicator text-xs text-[#a39e99] italic">Pendiente</span>
+                </div>
+                <h2 class="text-xl font-serif font-bold mb-3 text-[#1a1918] dark:text-[#fcfbfa]">5. Fuimos creados para vivir en comunidad</h2>
+                
+                <div class="bg-[#fbfaf8] dark:bg-[#1c1a19] border-l-2 border-[#c5a880] p-4 rounded-r-xl mb-4">
+                    <span class="text-[10px] font-bold tracking-wider text-[#8c765c] dark:text-[#c5a880] block uppercase mb-1">Génesis 2:18</span>
+                    <p class="font-serif italic text-base text-[#3e3a36] dark:text-[#e4e0db]">“No es bueno que el hombre esté solo.”</p>
+                </div>
+
+                <p class="text-sm leading-relaxed text-[#54504c] dark:text-[#d4cece] mb-6">
+                    Dios diseñó al ser humano para vivir acompañado. Necesitamos comunión, apoyo y vida en comunidad. La iglesia es parte del diseño de Dios.
+                </p>
+
+                <div class="border-t border-[#f3f0ea] dark:border-[#242220] pt-4 space-y-4">
+                    <h3 class="text-xs font-bold tracking-wider uppercase text-[#8c765c] dark:text-[#c5a880]">Para Reflexionar</h3>
+                    
+                    <div class="space-y-2">
+                        <label class="block text-xs font-medium text-[#6e6861] dark:text-[#b2aba2]">¿Estoy viviendo aislado espiritualmente?</label>
+                        <textarea id="q5_1" rows="3" class="storage-input w-full bg-[#fbfaf8] dark:bg-[#1c1a19] border border-[#e6e2dd] dark:border-[#2a2826] rounded-xl p-3 text-sm focus:outline-none focus:border-[#c5a880] transition-colors resize-none" placeholder="Escribe tu reflexión aquí..."></textarea>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-medium text-[#6e6861] dark:text-[#b2aba2]">¿Cómo puedo fortalecer mis relaciones dentro de la iglesia?</label>
+                        <textarea id="q5_2" rows="3" class="storage-input w-full bg-[#fbfaf8] dark:bg-[#1c1a19] border border-[#e6e2dd] dark:border-[#2a2826] rounded-xl p-3 text-sm focus:outline-none focus:border-[#c5a880] transition-colors resize-none" placeholder="Escribe tu reflexión aquí..."></textarea>
+                    </div>
+
+                    <!-- Prayer Focus Text Input -->
+                    <div class="bg-stone-50 dark:bg-[#191817] p-4 rounded-xl border border-[#e6e2dd] dark:border-[#2a2826] mt-4">
+                        <label class="block text-xs font-bold text-[#8c765c] dark:text-[#c5a880] uppercase mb-1">🙏 Persona por la que orarás esta semana:</label>
+                        <input type="text" id="prayer_focus_name" class="storage-input w-full bg-white dark:bg-[#121110] border border-[#e6e2dd] dark:border-[#2a2826] rounded-lg p-2 text-sm focus:outline-none focus:border-[#c5a880]" placeholder="Nombre de un amigo o hermano...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONCLUSION & WEEKLY CHALLENGE -->
+            <div class="bg-[#f5f2ed] dark:bg-[#161514] border border-[#e6e2dd] dark:border-[#2a2826] rounded-2xl p-6 space-y-6">
+                <div>
+                    <h2 class="text-xl font-serif font-bold text-[#1a1918] dark:text-[#fcfbfa] mb-2">Conclusión</h2>
+                    <p class="text-sm leading-relaxed text-[#54504c] dark:text-[#d4cece]">
+                        El mundo fue creado perfecto, pero el pecado dañó la creación. Sin embargo, Dios no abandonó Su plan. Jesús vino para restaurar lo que se perdió y reconciliarnos nuevamente con Dios.
+                    </p>
+                </div>
+
+                <!-- Desafío Semanal -->
+                <div class="bg-white dark:bg-[#1c1a19] border border-[#e6e2dd] dark:border-[#2a2826] rounded-xl p-4">
+                    <span class="block text-xs font-bold text-[#8c765c] dark:text-[#c5a880] uppercase tracking-wider mb-3">🚀 Desafío de la semana</span>
+                    <div class="space-y-2 text-sm">
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" id="challenge_1" class="storage-check rounded border-[#c5a880] text-[#8c765c] focus:ring-[#c5a880] w-4 h-4">
+                            <span class="text-[#54504c] dark:text-[#d4cece]">Dedicar más tiempo a Dios</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" id="challenge_2" class="storage-check rounded border-[#c5a880] text-[#8c765c] focus:ring-[#c5a880] w-4 h-4">
+                            <span class="text-[#54504c] dark:text-[#d4cece]">Tratar a otros con más amor y dignidad</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" id="challenge_3" class="storage-check rounded border-[#c5a880] text-[#8c765c] focus:ring-[#c5a880] w-4 h-4">
+                            <span class="text-[#54504c] dark:text-[#d4cece]">Recordar que mi vida le pertenece a Dios</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" id="challenge_4" class="storage-check rounded border-[#c5a880] text-[#8c765c] focus:ring-[#c5a880] w-4 h-4">
+                            <span class="text-[#54504c] dark:text-[#d4cece]">Compartir lo aprendido con alguien más</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Final Devotional Prayer -->
+                <div class="text-center py-4 bg-white/60 dark:bg-black/20 rounded-xl px-4 border border-dashed border-[#c5a880]/40">
+                    <span class="text-[10px] uppercase tracking-widest text-[#8c765c] dark:text-[#c5a880] font-bold block mb-2">Oración Final</span>
+                    <p class="font-serif italic text-base text-[#3e3a36] dark:text-[#e4e0db] leading-relaxed">
+                        “Señor, gracias porque me creaste con propósito. Ayúdame a vivir reflejando Tu imagen y caminando cerca de Ti cada día. Amén.”
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer Meta Actions -->
+            <div class="text-center pt-4">
+                <p class="text-xs text-[#a39e99]">Tus respuestas se guardan automáticamente en este dispositivo.</p>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- FLOATING INTERACTIVE COMPONENT: PERSISTENT SAVE NOTIFICATION OR ACTIONS -->
+    <div id="save-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#2c2a29]/90 text-white text-xs px-4 py-2 rounded-full opacity-0 pointer-events-none transition-opacity duration-300 z-50 shadow-md flex items-center space-x-2">
+        <svg class="w-3.5 h-3.5 text-[#c5a880]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span>Progreso guardado localmente</span>
+    </div>
+
+    <!-- CORE INTERACTIVE ARCHITECTURE JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Elements ---
+            const heroSection = document.getElementById('hero-section');
+            const studyContent = document.getElementById('study-content');
+            const startBtn = document.getElementById('start-btn');
+            const progressBar = document.getElementById('progress-bar');
+            const saveToast = document.getElementById('save-toast');
+            const themeToggle = document.getElementById('theme-toggle');
+            const darkIcon = document.getElementById('theme-toggle-dark-icon');
+            const lightIcon = document.getElementById('theme-toggle-light-icon');
+            const resetBtn = document.getElementById('reset-btn');
+            const studyCards = document.querySelectorAll('.study-card');
+
+            // --- Theme State Management (Elegant Dark Mode) ---
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                lightIcon.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                darkIcon.classList.remove('hidden');
+            }
+
+            themeToggle.addEventListener('click', () => {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                    lightIcon.classList.add('hidden');
+                    darkIcon.classList.remove('hidden');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                    darkIcon.classList.add('hidden');
+                    lightIcon.classList.remove('hidden');
+                }
+            });
+
+            // --- Local Storage Sync & Dynamic Progress Calculations ---
+            const textInputs = document.querySelectorAll('.storage-input');
+            const checkInputs = document.querySelectorAll('.storage-check');
+            const userNameInput = document.getElementById('user-name');
+            const studyDateInput = document.getElementById('study-date');
+
+            // Load Saved Data
+            const loadData = () => {
+                textInputs.forEach(input => {
+                    const saved = localStorage.getItem(input.id);
+                    if (saved) input.value = saved;
+                });
+                checkInputs.forEach(check => {
+                    const saved = localStorage.getItem(check.id);
+                    if (saved) check.checked = saved === 'true';
+                });
+                if (localStorage.getItem('user-name')) userNameInput.value = localStorage.getItem('user-name');
+                if (localStorage.getItem('study-date')) studyDateInput.value = localStorage.getItem('study-date');
+                
+                // If user already started before, allow continuous session
+                if (localStorage.getItem('session_started') === 'true') {
+                    showContentDirectly();
+                }
+                updateProgress();
+            };
+
+            const triggerToast = () => {
+                saveToast.classList.remove('opacity-0');
+                saveToast.classList.add('opacity-100');
+                setTimeout(() => {
+                    saveToast.classList.remove('opacity-100');
+                    saveToast.classList.add('opacity-0');
+                }, 1500);
+            };
+
+            // Event Listeners for inputs with debounce simulation
+            textInputs.forEach(input => {
+                input.addEventListener('input', () => {
+                    localStorage.setItem(input.id, input.value);
+                    updateProgress();
+                });
+                input.addEventListener('blur', triggerToast);
+            });
+
+            checkInputs.forEach(check => {
+                check.addEventListener('change', () => {
+                    localStorage.setItem(check.id, check.checked);
+                    updateProgress();
+                    triggerToast();
+                });
+            });
+
+            userNameInput.addEventListener('input', () => localStorage.setItem('user-name', userNameInput.value));
+            studyDateInput.addEventListener('input', () => localStorage.setItem('study-date', studyDateInput.value));
+
+            // Calculate Interactive Progress & Section States
+            function updateProgress() {
+                // We base progression on text inputs filled inside the study cards + checklist items
+                let totalItems = textInputs.length + checkInputs.length;
+                let completedItems = 0;
+
+                textInputs.forEach(input => {
+                    if (input.value.trim().length > 0) completedItems++;
+                });
+                checkInputs.forEach(check => {
+                    if (check.checked) completedItems++;
+                });
+
+                const percentage = totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
+                progressBar.style.width = `${percentage}%`;
+
+                // Update cards appearance based on active text completion inside each section
+                studyCards.forEach(card => {
+                    const sectionId = card.getAttribute('data-section');
+                    const sectionInputs = card.querySelectorAll('.storage-input');
+                    let sectionFilled = true;
+                    
+                    sectionInputs.forEach(i => {
+                        if (i.value.trim().length === 0) sectionFilled = false;
+                    });
+
+                    const indicator = card.querySelector('.status-indicator');
+                    if (indicator) {
+                        if (sectionFilled) {
+                            indicator.textContent = 'Completado';
+                            indicator.className = 'status-indicator text-xs font-semibold text-[#8c765c] dark:text-[#c5a880]';
+                            card.classList.remove('opacity-60');
+                        } else {
+                            indicator.textContent = 'En progreso';
+                            indicator.className = 'status-indicator text-xs text-[#a39e99] italic';
+                        }
+                    }
+                });
+            }
+
+            // --- Navigation Flow ---
+            const showContentDirectly = () => {
+                heroSection.classList.add('hidden');
+                studyContent.classList.remove('hidden');
+                // Scroll smoothly to start of content
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            startBtn.addEventListener('click', () => {
+                localStorage.setItem('session_started', 'true');
+                // Smooth transition animation simulation
+                heroSection.classList.add('opacity-0');
+                setTimeout(() => {
+                    showContentDirectly();
+                }, 300);
+            });
+
+            // Smooth opacity/reveal on user focus or card scrolling state
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const cardObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove('opacity-60');
+                    }
+                });
+            }, observerOptions);
+
+            studyCards.forEach(card => cardObserver.observe(card));
+
+            // Reset Action
+            resetBtn.addEventListener('click', () => {
+                if (confirm('¿Seguro que deseas limpiar tus respuestas y comenzar de nuevo?')) {
+                    localStorage.clear();
+                    textInputs.forEach(i => i.value = '');
+                    checkInputs.forEach(c => c.checked = false);
+                    userNameInput.value = '';
+                    studyDateInput.value = '';
+                    localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+                    heroSection.classList.remove('hidden', 'opacity-0');
+                    studyContent.classList.add('hidden');
+                    updateProgress();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+
+            // Init initialization
+            loadData();
+        });
+    </script>
+</body>
+</html>
